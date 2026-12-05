@@ -81,7 +81,8 @@ def init_schema(conn: sqlite3.Connection) -> None:
           max_entries INTEGER NOT NULL,
           ttl_min INTEGER NOT NULL,
           auto_invalidate TEXT NOT NULL DEFAULT '是',
-          freeze TEXT NOT NULL DEFAULT '否'
+          freeze TEXT NOT NULL DEFAULT '否',
+          recompile_history TEXT NOT NULL DEFAULT '追加'
         );
         CREATE TABLE IF NOT EXISTS inflight (
           id INTEGER PRIMARY KEY,
@@ -108,3 +109,8 @@ def init_schema(conn: sqlite3.Connection) -> None:
         );
         """
     )
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(policy)")}
+    if "recompile_history" not in cols:
+        conn.execute(
+            "ALTER TABLE policy ADD COLUMN recompile_history TEXT NOT NULL DEFAULT '追加'"
+        )

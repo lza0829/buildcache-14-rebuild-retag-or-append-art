@@ -30,4 +30,6 @@ export const api = {
   verify: (id = 1) => req("/对照屏?工程ID=" + id),
   setVerify: (body) => req("/对照屏", { method: "POST", body: JSON.stringify(body) }),
   fp: (body) => req("/指纹核", { method: "POST", body: JSON.stringify(body) }),
+  artByFp: (id, fp) => req(`/产物纹/按指纹?工程ID=${id}&指纹=${encodeURIComponent(fp)}`),
+  dispatch: (body) => req("/外发取", { method: "POST", body: JSON.stringify(body) }),
 };

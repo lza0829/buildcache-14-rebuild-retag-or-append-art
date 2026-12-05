@@ -24,6 +24,7 @@ def seed_if_empty() -> None:
                 (3, 2, "边缘包", "pkg/edge"),
             ],
         )
+        # 种子不携带重编史册听法：该听法只由策钉页拨，缺省走库结构默认值（追加）
         conn.execute(
             "INSERT INTO policy(id, max_entries, ttl_min, auto_invalidate, freeze) VALUES (1, 8, 60, '是', '否')"
         )

@@ -29,6 +29,7 @@ class PolicyIn(BaseModel):
     TTL分钟: int | None = None
     自动作废: str | None = None
     冻结: str | None = None
+    重编史册: str | None = None
 
 
 class HalfStartIn(BaseModel):
@@ -103,6 +104,7 @@ def policy_set(body: PolicyIn):
         ttl_min=body.TTL分钟,
         auto_invalidate=body.自动作废,
         freeze=body.冻结,
+        recompile_history=body.重编史册,
     )  # keys map inside service
 
 
@@ -149,3 +151,13 @@ def verify_set(body: VerifyIn):
 @router.post("/指纹核")
 def fp(body: FpIn):
     return S.fingerprint_check(body.工程ID, body.指纹)
+
+
+@router.get("/产物纹/按指纹")
+def art_by_fp(工程ID: int = 1, 指纹: str = ""):
+    return S.artifact_by_fp(工程ID, 指纹)
+
+
+@router.post("/外发取")
+def dispatch(body: FpIn):
+    return S.dispatch_fetch(body.工程ID, body.指纹)

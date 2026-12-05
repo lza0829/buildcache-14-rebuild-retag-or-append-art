@@ -34,8 +34,18 @@ export default function Policy() {
             <option>否</option><option>是</option>
           </select>
         </label>
+        <label>重编史册听法
+          <select value={p.recompile_history} onChange={(e) => setP({ ...p, recompile_history: e.target.value })}>
+            <option value="改挂">改挂（旧指纹产物行消失，旧外发取空）</option>
+            <option value="追加">追加（旧行留存可历史引用，另出新行）</option>
+          </select>
+        </label>
         <button onClick={save}>保存</button>
       </div>
+      <p className="lead">
+        重编史册听法是同键重编产物史的唯一权威：改挂下旧指纹必须从产物纹消失、外发柜取空；
+        追加下旧指纹行仍可按字符串查到、外发可取历史字节。产物纹的普通查询框不裁决此语义。
+      </p>
       {msg && <div className="msg">{msg}</div>}
     </div>
   );
